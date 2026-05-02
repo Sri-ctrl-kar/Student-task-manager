@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Nunito:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-family: 'Nunito', sans-serif; }
+  body { background-color: #030712; color: #f3f4f6; min-height: 100vh; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; }
+}
+
+@layer components {
+  .card { background: #111827; border: 1px solid #1f2937; border-radius: 0.75rem; }
+  .btn-primary { background: #7c6af7; color: white; font-family: 'Rajdhani', sans-serif; font-weight: 700; letter-spacing: 0.05em; border-radius: 0.5rem; padding: 0.5rem 1rem; border: none; cursor: pointer; transition: all 0.15s; }
+  .btn-primary:hover { background: #5b4fd4; }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-ghost { border: 1px solid #374151; color: #d1d5db; border-radius: 0.5rem; padding: 0.5rem 1rem; background: transparent; cursor: pointer; transition: all 0.15s; }
+  .btn-ghost:hover { background: #1f2937; color: white; }
+  .input { width: 100%; background: #1f2937; border: 1px solid #374151; border-radius: 0.5rem; padding: 0.625rem 1rem; color: #f3f4f6; font-size: 0.875rem; outline: none; transition: border-color 0.15s; }
+  .input:focus { border-color: #7c6af7; }
+  .input::placeholder { color: #6b7280; }
+  .label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #6b7280; }
+  .xp-pill { font-size: 0.7rem; font-weight: 700; color: #f7c948; background: rgba(247,201,72,0.15); padding: 2px 8px; border-radius: 9999px; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.popup-animate { animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }

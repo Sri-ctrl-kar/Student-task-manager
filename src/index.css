@@ -1,0 +1,56 @@
+/* index.css */
+/* Global styles — applied to the whole app */
+
+/* Import Google Fonts — Rajdhani for headings (game-style), Nunito for body text */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Nunito:wght@400;600;700&display=swap');
+
+/* CSS Custom Properties (Variables) — change these to retheme the whole app */
+:root {
+  --bg-dark:     #0d0d1a;
+  --bg-card:     #1a1a2e;
+  --bg-surface:  #16213e;
+  --accent:      #7c6af7;
+  --accent-glow: rgba(124, 106, 247, 0.3);
+  --gold:        #f7c948;
+  --green:       #3dd68c;
+  --red:         #f76a6a;
+  --text:        #e8e8f0;
+  --text-muted:  #8888aa;
+  --border:      rgba(255, 255, 255, 0.08);
+  --radius:      12px;
+  --font-head:   'Rajdhani', sans-serif;
+  --font-body:   'Nunito', sans-serif;
+}
+
+/* Reset — removes default browser margins/padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  min-height: 100vh;
+}
+
+/* Smooth scroll for the task list */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+
+/* Reusable button reset */
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+}

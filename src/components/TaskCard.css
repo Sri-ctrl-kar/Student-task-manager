@@ -1,0 +1,115 @@
+/* TaskCard.css */
+
+.task-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.2s, opacity 0.3s;
+}
+
+.task-card:hover {
+  border-color: rgba(124, 106, 247, 0.4);
+}
+
+/* Completed state — fades the card */
+.task-card.done {
+  opacity: 0.5;
+}
+
+.task-card.done .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Complete button */
+.complete-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: white;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.complete-btn:hover:not(:disabled) {
+  border-color: var(--green);
+  background: rgba(61, 214, 140, 0.15);
+}
+
+.complete-btn.completed {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.complete-btn:disabled {
+  cursor: default;
+}
+
+/* Task body */
+.task-body {
+  flex: 1;
+  min-width: 0; /* Prevents text overflow in flex containers */
+}
+
+.task-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Shows "..." when text is too long */
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+/* Category pills — colour set by category-specific classes */
+.cat-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.cat-work     { background: rgba(124, 106, 247, 0.2); color: #a78bfa; }
+.cat-health   { background: rgba(61, 214, 140, 0.2);  color: #3dd68c; }
+.cat-learning { background: rgba(247, 201, 72, 0.2);  color: #f7c948; }
+.cat-personal { background: rgba(247, 106, 106, 0.2); color: #f76a6a; }
+
+.xp-reward {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Delete button */
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 15px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+
+.delete-btn:hover {
+  color: var(--red);
+  background: rgba(247, 106, 106, 0.1);
+}

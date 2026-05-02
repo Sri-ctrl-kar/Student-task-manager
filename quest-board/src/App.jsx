@@ -36,6 +36,13 @@ export default function App() {
     localStorage.setItem('auth_user', user);
   };
 
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setUsername('');
+    localStorage.removeItem('auth_status');
+    localStorage.removeItem('auth_user');
+  };
+
   // Apply or remove "dark" class on <html> for Tailwind's darkMode: "class" strategy
   React.useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
@@ -46,7 +53,7 @@ export default function App() {
       <div className="flex h-screen overflow-hidden dark:bg-gray-950 bg-gray-50 dark:text-gray-100 text-gray-900 transition-colors duration-200">
 
         {/* Fixed left sidebar */}
-        {isAuthenticated && <Sidebar />}
+        {isAuthenticated && <Sidebar username={username} onLogout={handleLogout} />}
 
         {/* Main scrollable area — offset by sidebar width (w-64 = 16rem) */}
         <main className={`flex-1 ${isAuthenticated ? 'ml-64' : ''} h-screen overflow-hidden flex flex-col`}>
